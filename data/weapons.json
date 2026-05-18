@@ -1,0 +1,40 @@
+{
+  "weapons": [
+	{
+	  "id": 0,
+	  "name": "冰枪",
+	  "texture_path": "res://assets/weapons/ice_gun.png",
+	  "bullet_animation": "ice",
+	  "bullet_speed": 800,
+	  "damage": 15,
+	  "fire_rate": 0.12,
+	  "reload_time": 1.5,
+	  "max_ammo": 30,
+	  "reserve_ammo": 120
+	},
+	{
+	  "id": 1,
+	  "name": "火枪",
+	  "texture_path": "res://assets/weapons/fire_gun.png",
+	  "bullet_animation": "fire",
+	  "bullet_speed": 850,
+	  "damage": 20,
+	  "fire_rate": 0.1,
+	  "reload_time": 1.8,
+	  "max_ammo": 25,
+	  "reserve_ammo": 100
+	},
+	{
+	  "id": 2,
+	  "name": "雷枪",
+	  "texture_path": "res://assets/weapons/thunder_gun.png",
+	  "bullet_animation": "thunder",
+	  "bullet_speed": 900,
+	  "damage": 18,
+	  "fire_rate": 0.14,
+	  "reload_time": 1.6,
+	  "max_ammo": 35,
+	  "reserve_ammo": 140
+	}
+  ]
+}

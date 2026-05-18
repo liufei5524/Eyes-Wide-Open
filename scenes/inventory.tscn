@@ -1,0 +1,221 @@
+[gd_scene format=3 uid="uid://fol1ea3pi0ds"]
+
+[ext_resource type="Script" uid="uid://dklmbvtb1c3jp" path="res://scripts/inventory.gd" id="1_qw0r6"]
+[ext_resource type="Texture2D" uid="uid://fisalvdypqr4" path="res://asset/beibao.png" id="2_hj2ta"]
+[ext_resource type="PackedScene" uid="uid://buay6xd1qb087" path="res://scenes/slot.tscn" id="3_ty45s"]
+
+[node name="Inventory" type="Control" unique_id=601076382]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_qw0r6")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1217917781]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_hj2ta")
+
+[node name="VBoxContainer" type="GridContainer" parent="Background" unique_id=150391547]
+visible = false
+layout_mode = 0
+offset_right = 72.0
+offset_bottom = 66.0
+
+[node name="getItem" type="Button" parent="Background/VBoxContainer" unique_id=1979951477]
+layout_mode = 2
+text = "获取物品"
+
+[node name="expansionSlot" type="Button" parent="Background/VBoxContainer" unique_id=294935298]
+layout_mode = 2
+text = "扩展背包"
+
+[node name="MainContent" type="MarginContainer" parent="." unique_id=1247760661]
+layout_mode = 0
+offset_right = 1232.0
+offset_bottom = 352.0
+theme_override_constants/margin_left = 37
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_bottom = 30
+
+[node name="RightPanel" type="Panel" parent="MainContent" unique_id=398355999]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="MainContent/RightPanel" unique_id=1123924197]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "背包"
+
+[node name="SlotContainer" type="GridContainer" parent="MainContent/RightPanel" unique_id=180653649]
+layout_mode = 0
+offset_right = 1195.0
+offset_bottom = 352.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+columns = 13
+
+[node name="Slot" parent="MainContent/RightPanel/SlotContainer" unique_id=261530847 instance=ExtResource("3_ty45s")]
+layout_mode = 2
+
+[node name="Slot2" parent="MainContent/RightPanel/SlotContainer" unique_id=739963402 instance=ExtResource("3_ty45s")]
+layout_mode = 2
+
+[node name="Slot3" parent="MainContent/RightPanel/SlotContainer" unique_id=1126531928 instance=ExtResource("3_ty45s")]
+layout_mode = 2
+
+[node name="Slot4" parent="MainContent/RightPanel/SlotContainer" unique_id=1851663295 instance=ExtResource("3_ty45s")]
+layout_mode = 2
+
+[node name="Slot5" parent="MainContent/RightPanel/SlotContainer" unique_id=1712888607 instance=ExtResource("3_ty45s")]
+layout_mode = 2
+
+[node name="Slot6" parent="MainContent/RightPanel/SlotContainer" unique_id=903988559 instance=ExtResource("3_ty45s")]
+layout_mode = 2
+
+[node name="Slot7" parent="MainContent/RightPanel/SlotContainer" unique_id=1325179862 instance=ExtResource("3_ty45s")]
+layout_mode = 2
+
+[node name="Slot8" parent="MainContent/RightPanel/SlotContainer" unique_id=1852112570 instance=ExtResource("3_ty45s")]
+layout_mode = 2
+
+[node name="Slot9" parent="MainContent/RightPanel/SlotContainer" unique_id=1319681238 instance=ExtResource("3_ty45s")]
+layout_mode = 2
+
+[node name="Slot10" parent="MainContent/RightPanel/SlotContainer" unique_id=1002763211 instance=ExtResource("3_ty45s")]
+layout_mode = 2
+
+[node name="Slot11" parent="MainContent/RightPanel/SlotContainer" unique_id=1131103686 instance=ExtResource("3_ty45s")]
+layout_mode = 2
+
+[node name="Slot12" parent="MainContent/RightPanel/SlotContainer" unique_id=764825694 instance=ExtResource("3_ty45s")]
+layout_mode = 2
+
+[node name="Slot13" parent="MainContent/RightPanel/SlotContainer" unique_id=865648687 instance=ExtResource("3_ty45s")]
+layout_mode = 2
+
+[node name="Slot14" parent="MainContent/RightPanel/SlotContainer" unique_id=975216209 instance=ExtResource("3_ty45s")]
+layout_mode = 2
+
+[node name="Slot15" parent="MainContent/RightPanel/SlotContainer" unique_id=1764082545 instance=ExtResource("3_ty45s")]
+layout_mode = 2
+
+[node name="Slot16" parent="MainContent/RightPanel/SlotContainer" unique_id=2095043675 instance=ExtResource("3_ty45s")]
+layout_mode = 2
+
+[node name="Slot17" parent="MainContent/RightPanel/SlotContainer" unique_id=325366057 instance=ExtResource("3_ty45s")]
+layout_mode = 2
+
+[node name="Slot18" parent="MainContent/RightPanel/SlotContainer" unique_id=349312273 instance=ExtResource("3_ty45s")]
+layout_mode = 2
+
+[node name="Slot19" parent="MainContent/RightPanel/SlotContainer" unique_id=1333125799 instance=ExtResource("3_ty45s")]
+layout_mode = 2
+
+[node name="Slot20" parent="MainContent/RightPanel/SlotContainer" unique_id=488572862 instance=ExtResource("3_ty45s")]
+layout_mode = 2
+
+[node name="Slot21" parent="MainContent/RightPanel/SlotContainer" unique_id=641949672 instance=ExtResource("3_ty45s")]
+layout_mode = 2
+
+[node name="Slot22" parent="MainContent/RightPanel/SlotContainer" unique_id=1921943975 instance=ExtResource("3_ty45s")]
+layout_mode = 2
+
+[node name="Slot23" parent="MainContent/RightPanel/SlotContainer" unique_id=120521195 instance=ExtResource("3_ty45s")]
+layout_mode = 2
+
+[node name="Slot24" parent="MainContent/RightPanel/SlotContainer" unique_id=367909388 instance=ExtResource("3_ty45s")]
+layout_mode = 2
+
+[node name="Slot25" parent="MainContent/RightPanel/SlotContainer" unique_id=1311848748 instance=ExtResource("3_ty45s")]
+layout_mode = 2
+
+[node name="Slot26" parent="MainContent/RightPanel/SlotContainer" unique_id=579006700 instance=ExtResource("3_ty45s")]
+layout_mode = 2
+
+[node name="Slot27" parent="MainContent/RightPanel/SlotContainer" unique_id=1280675950 instance=ExtResource("3_ty45s")]
+layout_mode = 2
+
+[node name="Slot28" parent="MainContent/RightPanel/SlotContainer" unique_id=36120144 instance=ExtResource("3_ty45s")]
+layout_mode = 2
+
+[node name="Slot29" parent="MainContent/RightPanel/SlotContainer" unique_id=1513627329 instance=ExtResource("3_ty45s")]
+layout_mode = 2
+
+[node name="Slot30" parent="MainContent/RightPanel/SlotContainer" unique_id=1407421521 instance=ExtResource("3_ty45s")]
+layout_mode = 2
+
+[node name="Slot31" parent="MainContent/RightPanel/SlotContainer" unique_id=1512458264 instance=ExtResource("3_ty45s")]
+layout_mode = 2
+
+[node name="Slot32" parent="MainContent/RightPanel/SlotContainer" unique_id=255993428 instance=ExtResource("3_ty45s")]
+layout_mode = 2
+
+[node name="Slot33" parent="MainContent/RightPanel/SlotContainer" unique_id=1921838665 instance=ExtResource("3_ty45s")]
+layout_mode = 2
+
+[node name="Slot34" parent="MainContent/RightPanel/SlotContainer" unique_id=1726466777 instance=ExtResource("3_ty45s")]
+layout_mode = 2
+
+[node name="Slot35" parent="MainContent/RightPanel/SlotContainer" unique_id=1542384728 instance=ExtResource("3_ty45s")]
+layout_mode = 2
+
+[node name="Slot36" parent="MainContent/RightPanel/SlotContainer" unique_id=877596087 instance=ExtResource("3_ty45s")]
+layout_mode = 2
+
+[node name="Slot37" parent="MainContent/RightPanel/SlotContainer" unique_id=849684467 instance=ExtResource("3_ty45s")]
+layout_mode = 2
+
+[node name="Slot38" parent="MainContent/RightPanel/SlotContainer" unique_id=39786648 instance=ExtResource("3_ty45s")]
+layout_mode = 2
+
+[node name="Slot39" parent="MainContent/RightPanel/SlotContainer" unique_id=1933023553 instance=ExtResource("3_ty45s")]
+layout_mode = 2
+
+[node name="Slot40" parent="MainContent/RightPanel/SlotContainer" unique_id=683191728 instance=ExtResource("3_ty45s")]
+layout_mode = 2
+
+[node name="Slot41" parent="MainContent/RightPanel/SlotContainer" unique_id=974924270 instance=ExtResource("3_ty45s")]
+layout_mode = 2
+
+[node name="Slot42" parent="MainContent/RightPanel/SlotContainer" unique_id=39504841 instance=ExtResource("3_ty45s")]
+layout_mode = 2
+
+[node name="Slot43" parent="MainContent/RightPanel/SlotContainer" unique_id=345776553 instance=ExtResource("3_ty45s")]
+layout_mode = 2
+
+[node name="Slot44" parent="MainContent/RightPanel/SlotContainer" unique_id=351732545 instance=ExtResource("3_ty45s")]
+layout_mode = 2
+
+[node name="Slot45" parent="MainContent/RightPanel/SlotContainer" unique_id=2009668510 instance=ExtResource("3_ty45s")]
+layout_mode = 2
+
+[node name="BottomBar" type="HBoxContainer" parent="MainContent" unique_id=642610905]
+layout_mode = 2
+
+[node name="SortBtn" type="Button" parent="MainContent/BottomBar" unique_id=1136805259]
+layout_mode = 2
+text = "整理"
+
+[node name="SellBtn" type="Button" parent="MainContent/BottomBar" unique_id=1616069474]
+layout_mode = 2
+text = "丢弃"
+
+[node name="ExpandBtn" type="Button" parent="MainContent/BottomBar" unique_id=1218238032]
+layout_mode = 2
+text = "扩展"
+
+[node name="CloseBtn" type="Button" parent="MainContent/BottomBar" unique_id=966797342]
+layout_mode = 2
+text = "关闭"
+
+[connection signal="pressed" from="Background/VBoxContainer/getItem" to="." method="_on_get_item_pressed"]
+[connection signal="pressed" from="Background/VBoxContainer/expansionSlot" to="." method="_on_expansion_slot_pressed"]

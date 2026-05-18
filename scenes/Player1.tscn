@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://djk5nfyt7b51b"]
+
+[ext_resource type="Script" uid="uid://s7k156kvphim" path="res://scripts/Player.gd" id="1_3li8b"]
+[ext_resource type="Texture2D" uid="uid://bpfh1n0e3ea3m" path="res://asset/light2.png" id="3_3li8b"]
+[ext_resource type="PackedScene" uid="uid://cv20udli3krjn" path="res://scenes/Weapon.tscn" id="3_mdl7e"]
+[ext_resource type="Texture2D" uid="uid://cypwkj8ppgg5h" path="res://asset/players/player-idle.png" id="3_qu4a1"]
+[ext_resource type="Texture2D" uid="uid://boukqgoicsc72" path="res://asset/players/player-shoot.png" id="4_70d11"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_p0vlq"]
+radius = 20.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_srp4u"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_qu4a1")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_70d11")
+}],
+"loop": true,
+"name": &"shoot",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_v6fml"]
+radius = 25.0
+
+[node name="Player" type="CharacterBody2D" unique_id=824519680]
+collision_mask = 7
+script = ExtResource("1_3li8b")
+move_speed = 100.0
+weapons = Array[PackedScene]([ExtResource("3_mdl7e")])
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1463769292]
+shape = SubResource("CircleShape2D_p0vlq")
+
+[node name="Body" type="AnimatedSprite2D" parent="." unique_id=1571677999]
+position = Vector2(-3.5, -3.4999995)
+scale = Vector2(0.890625, 0.890625)
+sprite_frames = SubResource("SpriteFrames_srp4u")
+animation = &"shoot"
+frame_progress = 0.17854902
+
+[node name="WeaponHolder" type="Node2D" parent="." unique_id=1508342957]
+
+[node name="Weapon" parent="WeaponHolder" unique_id=1027650407 instance=ExtResource("3_mdl7e")]
+
+[node name="HealthBarBg" type="ColorRect" parent="." unique_id=1202044198]
+offset_left = -20.0
+offset_top = -25.0
+offset_right = 20.0
+offset_bottom = -20.0
+color = Color(0.26666668, 0, 0, 1)
+
+[node name="HealthBarFill" type="ColorRect" parent="." unique_id=417161847]
+offset_left = -20.0
+offset_top = -25.0
+offset_right = 20.0
+offset_bottom = -20.0
+color = Color(1, 0.2, 0.2, 1)
+
+[node name="ShootTimer" type="Timer" parent="." unique_id=108145006]
+
+[node name="AutoShootTimer" type="Timer" parent="." unique_id=784223211]
+wait_time = 0.2
+
+[node name="TeleportTimer" type="Timer" parent="." unique_id=353665883]
+
+[node name="TeleportBar" type="ProgressBar" parent="." unique_id=1267733281]
+visible = false
+offset_right = 4.0
+offset_bottom = 27.0
+show_percentage = false
+
+[node name="PickupArea" type="Area2D" parent="." unique_id=730461979]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PickupArea" unique_id=56649618]
+shape = SubResource("CircleShape2D_v6fml")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=53574527]
+zoom = Vector2(4, 4)
+limit_smoothed = true
+position_smoothing_enabled = true
+rotation_smoothing_enabled = true
+
+[node name="PointLight2D" type="PointLight2D" parent="Camera2D" unique_id=1591098623]
+position = Vector2(-2, 0)
+scale = Vector2(1, 0.983)
+shadow_enabled = true
+texture = ExtResource("3_3li8b")
+texture_scale = 0.5

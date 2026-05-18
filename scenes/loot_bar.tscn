@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://cnhj7j5xlstr7"]
+
+[ext_resource type="Script" uid="uid://cwc3ckgyftvno" path="res://scripts/loot_bar.gd" id="1_ctbw3"]
+[ext_resource type="Texture2D" uid="uid://cgtj13hk82wjc" path="res://asset/lootbar.png" id="1_xam6m"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xam6m"]
+
+[node name="LootBar" type="Panel" unique_id=1824821467]
+anchors_preset = -1
+offset_right = 580.0
+offset_bottom = 460.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_xam6m")
+script = ExtResource("1_ctbw3")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1928124177]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_xam6m")
+stretch_mode = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=513224488]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 180
+theme_override_constants/margin_right = 55
+theme_override_constants/margin_bottom = 60
+metadata/_edit_group_ = true
+
+[node name="SlotContainer" type="GridContainer" parent="MarginContainer" unique_id=70971157]
+z_index = 1
+layout_mode = 2
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+columns = 6
+
+[node name="ItemLayer" type="Control" parent="MarginContainer" unique_id=1146349404]
+z_index = 2
+layout_mode = 2
+
+[node name="BottomBar" type="MarginContainer" parent="." unique_id=2017849699]
+z_index = 1
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -72.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_left = 35
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 35
+theme_override_constants/margin_bottom = 10
+
+[node name="Control" type="Control" parent="BottomBar" unique_id=1821694149]
+layout_mode = 2
+
+[node name="TakeAllBtn" type="Button" parent="BottomBar/Control" unique_id=1828369344]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 23.0
+offset_top = -12.5
+offset_right = 95.0
+offset_bottom = 18.5
+grow_vertical = 2
+text = "一键拾取"
+
+[connection signal="pressed" from="BottomBar/Control/TakeAllBtn" to="." method="_on_take_all_btn_pressed"]

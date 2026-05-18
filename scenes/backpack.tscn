@@ -1,0 +1,158 @@
+[gd_scene format=3 uid="uid://bx5y4rj8ua0wg"]
+
+[ext_resource type="Texture2D" uid="uid://b64uebrmyanor" path="res://asset/backpack.png" id="1_5gcru"]
+[ext_resource type="Script" uid="uid://c4pre3k4asj5y" path="res://scripts/backpack.gd" id="1_460lo"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5gcru"]
+
+[node name="Backpack" type="Panel" unique_id=705330191]
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -540.0
+offset_top = -300.0
+offset_bottom = 300.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_5gcru")
+script = ExtResource("1_460lo")
+
+[node name="Background" type="TextureRect" parent="." unique_id=168526475]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_5gcru")
+stretch_mode = 3
+
+[node name="TitleBar" type="Control" parent="." unique_id=1829371005]
+z_index = 1
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 31.0
+grow_horizontal = 2
+
+[node name="Title" type="Label" parent="TitleBar" unique_id=651659446]
+layout_mode = 0
+offset_left = 238.0
+offset_top = 4.0
+offset_right = 302.0
+offset_bottom = 27.0
+text = "我的背包"
+
+[node name="CloseBtn" type="Button" parent="TitleBar" unique_id=1688653725]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 31.0
+grow_horizontal = 0
+text = "✕"
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1596196949]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 45
+metadata/_edit_group_ = true
+
+[node name="SlotContainer" type="GridContainer" parent="MarginContainer" unique_id=1017872730]
+z_index = 1
+layout_mode = 2
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+columns = 6
+
+[node name="ItemLayer" type="Control" parent="MarginContainer" unique_id=2054535428]
+z_index = 2
+layout_mode = 2
+
+[node name="BottomBar" type="MarginContainer" parent="." unique_id=844580263]
+z_index = 1
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -81.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_left = 35
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 35
+theme_override_constants/margin_bottom = 10
+
+[node name="Control" type="Control" parent="BottomBar" unique_id=1850634323]
+layout_mode = 2
+
+[node name="ExpandBtn" type="Button" parent="BottomBar/Control" unique_id=1299349648]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -15.5
+offset_right = 80.0
+offset_bottom = 15.5
+grow_vertical = 2
+text = "扩展"
+
+[node name="DropZone" type="ColorRect" parent="BottomBar/Control" unique_id=1998009044]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -151.0
+offset_top = -15.5
+offset_right = 151.0
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="DropHint" type="Label" parent="BottomBar/Control/DropZone" unique_id=698223133]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -48.0
+offset_top = -11.5
+offset_right = 48.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "拖拽至此丢弃"
+horizontal_alignment = 1
+
+[node name="SortBtn" type="Button" parent="BottomBar/Control" unique_id=655888840]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -80.0
+offset_top = -15.5
+offset_bottom = 15.5
+grow_horizontal = 0
+grow_vertical = 2
+text = "整理"

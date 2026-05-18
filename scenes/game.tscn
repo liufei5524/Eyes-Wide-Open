@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bbnidqqv2x5fg"]
+
+[ext_resource type="Script" uid="uid://cn1mq57skfjj3" path="res://scripts/game.gd" id="1_lnu2h"]
+[ext_resource type="PackedScene" uid="uid://d1wc0y2cctnkj" path="res://scenes/ui.tscn" id="1_yqjtg"]
+[ext_resource type="PackedScene" uid="uid://fwu5y415evds" path="res://scenes/player.tscn" id="3_lbhrr"]
+[ext_resource type="PackedScene" uid="uid://n0580qaris1o" path="res://scenes/world_outside.tscn" id="5_iywne"]
+[ext_resource type="PackedScene" uid="uid://00uo11d3bgw3" path="res://scenes/AI_Enemy.tscn" id="5_p57ef"]
+
+[node name="Game" type="Node2D" unique_id=564028153]
+script = ExtResource("1_lnu2h")
+
+[node name="UI" parent="." unique_id=1924675906 instance=ExtResource("1_yqjtg")]
+
+[node name="Player" parent="." unique_id=696289346 instance=ExtResource("3_lbhrr")]
+z_index = 2
+position = Vector2(62, 50)
+
+[node name="AI_Enemy" parent="." unique_id=645501075 instance=ExtResource("5_p57ef")]
+z_index = 2
+position = Vector2(248, 8)
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1962959042]
+visible = false
+color = Color(0, 0, 0, 1)
+
+[node name="World_Outside" parent="." unique_id=1312272929 instance=ExtResource("5_iywne")]
+
+[connection signal="backpack_btn_pressed" from="UI" to="." method="_on_ui_backpack_btn_pressed"]
+[connection signal="loot_taken" from="UI" to="." method="_on_ui_loot_taken"]
+[connection signal="right_joystick_direction_changed" from="UI" to="." method="_on_ui_right_joystick_direction_changed"]

@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://d1wc0y2cctnkj"]
+
+[ext_resource type="Script" uid="uid://ui04dtuk4aek" path="res://scripts/ui.gd" id="1_nt7q6"]
+[ext_resource type="PackedScene" uid="uid://bolodsplnqnqu" path="res://addons/virtual_joystick/virtual_joystick.tscn" id="2_x4jx1"]
+[ext_resource type="PackedScene" uid="uid://bx5y4rj8ua0wg" path="res://scenes/backpack.tscn" id="3_gdt2y"]
+[ext_resource type="PackedScene" uid="uid://cnhj7j5xlstr7" path="res://scenes/loot_bar.tscn" id="4_wm3ai"]
+
+[node name="UI" type="CanvasLayer" unique_id=162635344]
+script = ExtResource("1_nt7q6")
+
+[node name="TopBar" type="Panel" parent="." unique_id=195475776]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+grow_horizontal = 0
+
+[node name="BackpackBtn" type="Button" parent="TopBar" unique_id=2019480211]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 31.0
+grow_horizontal = 0
+text = "背包"
+
+[node name="test" type="Button" parent="TopBar" unique_id=634067349]
+layout_mode = 1
+offset_left = -95.0
+offset_right = -55.0
+offset_bottom = 31.0
+text = "拾取"
+
+[node name="JoystickMargin" type="MarginContainer" parent="." unique_id=1969903007]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 160
+theme_override_constants/margin_right = 160
+theme_override_constants/margin_bottom = 140
+
+[node name="LeftVirtualJoystick" parent="JoystickMargin" unique_id=912784726 instance=ExtResource("2_x4jx1")]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+mode = 1
+dynamic_area_top_margin = 0.5
+dynamic_area_right_margin = 0.45
+joystick_scale = 0.7
+
+[node name="RightVirtualJoystick" parent="JoystickMargin" unique_id=780057972 instance=ExtResource("2_x4jx1")]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+mode = 1
+dynamic_area_left_margin = 0.55
+dynamic_area_top_margin = 0.5
+joystick_scale = 0.7
+action_enabled = false
+
+[node name="Backpack" parent="." unique_id=705330191 instance=ExtResource("3_gdt2y")]
+visible = false
+
+[node name="LootBar" parent="." unique_id=1824821467 instance=ExtResource("4_wm3ai")]
+visible = false
+
+[connection signal="pressed" from="TopBar/BackpackBtn" to="." method="_on_backpack_btn_pressed"]
+[connection signal="pressed" from="TopBar/test" to="." method="_on_test_pressed"]
+[connection signal="direction_changed" from="JoystickMargin/RightVirtualJoystick" to="." method="_on_right_virtual_joystick_direction_changed"]

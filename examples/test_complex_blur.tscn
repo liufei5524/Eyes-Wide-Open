@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://u37b64e02g8p"]
+
+[ext_resource type="Script" uid="uid://bdtlq800kgfux" path="res://addons/vision2d/vision_occluder_polygon.gd" id="1_3fi3w"]
+[ext_resource type="Shader" uid="uid://bolop0mhavr35" path="res://examples/blur.gdshader" id="2_5fghp"]
+[ext_resource type="Texture2D" uid="uid://idxs53vjqfcv" path="res://images/vision2d_blue.svg" id="2_b55jc"]
+[ext_resource type="PackedScene" uid="uid://bdjbqqvrxa8h1" path="res://examples/mouse_follower.tscn" id="3_wnvo4"]
+[ext_resource type="PackedScene" uid="uid://b0fxx1xl4ea63" path="res://examples/test_ui.tscn" id="5_b55jc"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3fi3w"]
+shader = ExtResource("2_5fghp")
+shader_parameter/lod = 4.0
+
+[node name="TestComplexBlur" type="Node2D" unique_id=1974817242]
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1302260806]
+position = Vector2(576, 80)
+polygon = PackedVector2Array(-448, -16, 512, -16, 512, 16, 512, 432, 320, 432, 448, 304, 448, 176, 320, 144, 448, 112, 448, 16, -368, 16, -368, 176, -192, 176, -192, 240, -384, 240, -384, 16, -448, 16)
+
+[node name="Polygon2D2" type="Polygon2D" parent="." unique_id=271348980]
+position = Vector2(576, 80)
+polygon = PackedVector2Array(64, 208, 96, 208, 96, 240, 64, 240)
+
+[node name="Polygon2D3" type="Polygon2D" parent="." unique_id=2115176292]
+position = Vector2(576, 80)
+polygon = PackedVector2Array(-448, 432, -256, 432, -256, 368, -192, 368, -192, 432, 64, 432, 64, 496, -448, 496)
+
+[node name="MouseFollower" parent="." unique_id=708960003 instance=ExtResource("3_wnvo4")]
+position = Vector2(576, 384)
+
+[node name="Observer" type="Sprite2D" parent="MouseFollower" unique_id=1327727290]
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("2_b55jc")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1463238816]
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="CanvasLayer" unique_id=1429763889]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="CanvasLayer/SubViewportContainer" unique_id=577585144]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(2000, 1500)
+render_target_update_mode = 4
+
+[node name="VisionOccluderPolygon" type="Polygon2D" parent="CanvasLayer/SubViewportContainer/SubViewport" unique_id=992398266 node_paths=PackedStringArray("observer")]
+position = Vector2(576, 80)
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(-448, -16, 512, -16, 512, 16, 512, 432, 320, 432, 448, 304, 448, 176, 320, 144, 448, 112, 448, 16, -368, 16, -368, 176, -192, 176, -192, 240, -384, 240, -384, 16, -448, 16)
+script = ExtResource("1_3fi3w")
+observer = NodePath("../../../../MouseFollower/Observer")
+size = 1024.0
+
+[node name="VisionOccluderPolygon2" type="Polygon2D" parent="CanvasLayer/SubViewportContainer/SubViewport" unique_id=777279054 node_paths=PackedStringArray("observer")]
+position = Vector2(0, -1)
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(128, 512, 320, 512, 320, 448, 384, 448, 384, 512, 640, 512, 640, 576, 128, 576)
+script = ExtResource("1_3fi3w")
+observer = NodePath("../../../../MouseFollower/Observer")
+size = 1024.0
+metadata/_custom_type_script = "uid://bdtlq800kgfux"
+
+[node name="VisionOccluderPolygon3" type="Polygon2D" parent="CanvasLayer/SubViewportContainer/SubViewport" unique_id=130419514 node_paths=PackedStringArray("observer")]
+position = Vector2(0, -1)
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(640, 320, 640, 288, 672, 288, 672, 320)
+script = ExtResource("1_3fi3w")
+observer = NodePath("../../../../MouseFollower/Observer")
+size = 1024.0
+metadata/_custom_type_script = "uid://bdtlq800kgfux"
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/SubViewportContainer/SubViewport" unique_id=1394318115]
+material = SubResource("ShaderMaterial_3fi3w")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TestUI" parent="." unique_id=234363830 instance=ExtResource("5_b55jc")]
+visible = false
